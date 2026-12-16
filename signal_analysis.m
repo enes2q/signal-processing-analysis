@@ -40,7 +40,7 @@ xlabel('Time t (s)'); ylabel('Amplitude');
 grid on;
 
 subplot(3,1,3);
-plot(t_y, y_t, 'k', 'LineWidth', 1.5);
+plot(t_y, y_t, 'Color', [0 0.6 0.2], 'LineWidth', 1.5);
 hold on;
 plot(peak_time, peak_val, 'ro', 'MarkerSize', 8, 'MarkerFaceColor', 'r'); 
 text(peak_time + 0.1, peak_val, sprintf('Peak: (%.3f s, %.3f)', peak_time, peak_val)); 
@@ -59,11 +59,11 @@ P1_x = P2_x(1:floor(L_x/2)+1);
 P1_x(2:end-1) = 2*P1_x(2:end-1);
 f_x = Fs*(0:(L_x/2))/L_x;
 
-L_h = length(h_t);
-H_f = fft(h_t);
-P2_h = abs(H_f/L_h);
-P1_h = P2_h(1:floor(L_h/2)+1);
-P1_h(2:end-1) = 2*P1_h(2:end-1);
+% h(t) is not periodic, so its spectrum is the gain |H(f)| = |FFT|*dt.
+% Zero padding gives a fine frequency grid, needed to find the -3 dB point.
+L_h = 2^16;
+H_f = fft(h_t, L_h) * dt;
+P1_h = abs(H_f(1:L_h/2+1));
 f_h = Fs*(0:(L_h/2))/L_h;
 
 L_y = length(y_t);
@@ -77,7 +77,7 @@ figure('Name', 'Part 1B: Fourier Spectrum Analysis', 'NumberTitle', 'off');
 plot(f_x, P1_x, 'b', 'LineWidth', 1.5);
 hold on;
 plot(f_h, P1_h, 'r', 'LineWidth', 1.5);
-plot(f_y, P1_y, 'k', 'LineWidth', 1.5);
+plot(f_y, P1_y, 'Color', [0 0.6 0.2], 'LineWidth', 1.5);
 
 [max_Y, idx_max_Y] = max(P1_y);
 dom_freq = f_y(idx_max_Y);
@@ -122,7 +122,7 @@ xlabel('Time (s)'); ylabel('Amplitude');
 grid on;
 
 subplot(3,1,3);
-plot(t_y, y_t, 'k', 'LineWidth', 1.5);
+plot(t_y, y_t, 'Color', [0 0.6 0.2], 'LineWidth', 1.5);
 hold on;
 stem(n_y, y_n * Ts, 'm', 'filled', 'MarkerSize', 3); 
 title('Graph 7: y(t) vs y[n] Comparison');
