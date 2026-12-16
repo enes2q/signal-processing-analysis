@@ -59,12 +59,12 @@ P1_x = P2_x(1:floor(L_x/2)+1);
 P1_x(2:end-1) = 2*P1_x(2:end-1);
 f_x = Fs*(0:(L_x/2))/L_x;
 
-L_h = length(h_t);
-H_f = fft(h_t);
-P2_h = abs(H_f/L_h);
-P1_h = P2_h(1:floor(L_h/2)+1);
-P1_h(2:end-1) = 2*P1_h(2:end-1);
-f_h = Fs*(0:(L_h/2))/L_h;
+% h(t) is not periodic, so |H(f)| is fft*dt without the single-sided doubling.
+% Zero-padding gives a 0.008 Hz grid; without it the step is 0.6 Hz, wider than the cutoff.
+N_h = 2^17;
+H_f = fft(h_t, N_h) * dt;
+P1_h = abs(H_f(1:N_h/2+1));
+f_h = Fs*(0:(N_h/2))/N_h;
 
 L_y = length(y_t);
 Y_f = fft(y_t);

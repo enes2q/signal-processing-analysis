@@ -9,11 +9,11 @@ Project for Signals and Systems (EEE202), May 2026. A 4 Hz sine input x(t) is pa
 3. **Sampling and discrete convolution:** samples with Ts = 0.01 s (Fs = 100 Hz, well above the 8 Hz Nyquist rate) and compares y[n]·Ts with y(t).
 4. **Discrete Fourier analysis:** FFT of x[n] and y[n], frequency resolution about 0.332 Hz.
 
-The system behaves like a low-pass filter. At 4 Hz the gain is |H(4)| ≈ 0.0395 against a DC gain of 0.333, which is about 88% attenuation, so the output is much smaller than the input.
+The system behaves like a low-pass filter. At 4 Hz the gain is |H(4)| ≈ 0.0395 against a DC gain of 0.333, which is about 88% attenuation, so the output is much smaller than the input. The -3 dB point is a/(2π) ≈ 0.477 Hz.
 
 ## Run
 
-Open `signal_analysis.m` in MATLAB and run it. It opens four figure windows. The figures from my run are in `figures/`.
+Open `signal_analysis.m` in MATLAB and run it. It opens four figure windows. The figures from my run are in `figures/`. `test_signal_analysis.m` runs the script and checks the -3 dB point and |H(4)| against the theory.
 
 ![Continuous convolution](figures/graph1-3_continuous_convolution.png)
 ![Spectrum](figures/graph4_spectrum.png)
