@@ -13,7 +13,7 @@ The system behaves like a low-pass filter. At 4 Hz the gain is |H(4)| ≈ 0.0395
 
 ## Run
 
-Open `signal_analysis.m` in MATLAB and run it. It opens four figure windows. The script also runs in GNU Octave, and the figures in `figures/` were exported from Octave.
+Open `signal_analysis.m` in MATLAB and run it. It opens four figure windows. The script also runs in GNU Octave, and the figures in `figures/` were exported from Octave. `test_signal_analysis.m` runs the script and checks the -3 dB point and |H(4)| against the theory.
 
 ![Continuous convolution](figures/graph1-3_continuous_convolution.png)
 ![Spectrum](figures/graph4_spectrum.png)
