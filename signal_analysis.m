@@ -61,7 +61,7 @@ f_x = Fs*(0:(L_x/2))/L_x;
 
 % h(t) is not periodic, so its spectrum is the gain |H(f)| = |FFT|*dt.
 % Zero padding gives a fine frequency grid, needed to find the -3 dB point.
-L_h = 2^16;
+L_h = 2^17;
 H_f = fft(h_t, L_h) * dt;
 P1_h = abs(H_f(1:L_h/2+1));
 f_h = Fs*(0:(L_h/2))/L_h;
